@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+html.light body {
+  @apply bg-slate-100 text-slate-800;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #263553 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #263553;
+  border-radius: 8px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-ink-900/80 shadow-lg shadow-black/20;
+  }
+  html.light .card {
+    @apply border-slate-200 bg-white shadow-sm;
+  }
+  .card-pad {
+    @apply p-5;
+  }
+  .muted {
+    @apply text-slate-400;
+  }
+  html.light .muted {
+    @apply text-slate-500;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink-950 hover:bg-accent-soft;
+  }
+  .btn-secondary {
+    @apply btn border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+  }
+  html.light .btn-secondary {
+    @apply border-slate-300 bg-white text-slate-700 hover:bg-slate-100;
+  }
+  .btn-danger {
+    @apply btn bg-accent-red/90 text-ink-950 hover:bg-accent-red;
+  }
+  .btn-ghost {
+    @apply btn text-slate-400 hover:bg-white/5 hover:text-slate-100;
+  }
+  html.light .btn-ghost {
+    @apply text-slate-500 hover:bg-slate-200 hover:text-slate-900;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-950/70 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-500 focus:border-accent/60;
+  }
+  html.light .input {
+    @apply border-slate-300 bg-white text-slate-800;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-wider text-slate-500;
+  }
+  .table-head {
+    @apply text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
