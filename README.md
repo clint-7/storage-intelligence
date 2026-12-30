@@ -4,6 +4,26 @@ A local-first Windows desktop app that shows what uses space on your PC and help
 
 Built with Tauri 2, Rust, React, TypeScript, Tailwind CSS, Recharts and Lucide. The interface is dark by default.
 
+## Install on Windows
+
+**Latest release:** [github.com/clint-7/storage-intelligence/releases/latest](https://github.com/clint-7/storage-intelligence/releases/latest)
+
+| Installer | Download | Size |
+| --- | --- | --- |
+| Recommended (NSIS setup) | [Storage-Intelligence_1.0.0_x64-setup.exe](https://github.com/clint-7/storage-intelligence/releases/download/v1.0.0/Storage-Intelligence_1.0.0_x64-setup.exe) | 4.84 MiB |
+| Alternative (MSI) | [Storage-Intelligence_1.0.0_x64_en-US.msi](https://github.com/clint-7/storage-intelligence/releases/download/v1.0.0/Storage-Intelligence_1.0.0_x64_en-US.msi) | 6.78 MiB |
+
+Windows 10 or 11, x64, with WebView2 (preinstalled on current Windows). No admin rights are needed for scanning and cleanup.
+
+SHA-256 checksums for v1.0.0:
+
+```
+aa653bcdd2470d8fa5544cb01fb4b67db4baceccde85bfd949b300396864ad29  Storage-Intelligence_1.0.0_x64-setup.exe
+e36fc879c9769d56457e303f0af82eb3c9d7595d9ee7dd7b73ebb6bd0ee0eb7e  Storage-Intelligence_1.0.0_x64_en-US.msi
+```
+
+All releases: [releases](https://github.com/clint-7/storage-intelligence/releases)
+
 ## What it does
 
 - **Drive detection** — lists every mounted drive with used and free space.
