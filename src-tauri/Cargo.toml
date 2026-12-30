@@ -1,6 +1,6 @@
 [package]
 name = "storage-intelligence"
-version = "1.0.0"
+version = "1.0.1"
 description = "Storage Intelligence — understand every byte on your Windows PC and clean up safely."
 authors = ["Storage Intelligence"]
 license = "MIT"
