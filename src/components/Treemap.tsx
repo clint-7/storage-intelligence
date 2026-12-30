@@ -20,7 +20,7 @@ const PALETTE = [
   "#8b5cf6",
   "#10b981",
   "#f59e0b",
-  "#ef4444",
+  "#14b8a6",
   "#ec4899",
   "#06b6d4",
   "#84cc16",
@@ -128,6 +128,11 @@ export default function Treemap({ node, onDrill }: { node: TreemapNode; onDrill:
     return out;
   }, [items, size]);
 
+  // The backend collapses a chain with a single child folder. If the only block shown
+  // is a folder that sits one level deeper, say so under the map.
+  const singleChildNote =
+    items.length === 1 && items[0].node.path !== node.path ? items[0].node.name : null;
+
   return (
     <div className="relative">
       <div
@@ -182,7 +187,10 @@ export default function Treemap({ node, onDrill }: { node: TreemapNode; onDrill:
             </div>
           </div>
         ) : (
-          <div className="muted">Hover a block for details. Click a folder to open it in the map.</div>
+          <div className="muted">
+            Hover a block for details. Click a folder to open it in the map.
+            {singleChildNote && <span> Showing folders inside {singleChildNote}.</span>}
+          </div>
         )}
       </div>
     </div>

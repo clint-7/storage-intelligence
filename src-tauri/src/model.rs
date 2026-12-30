@@ -297,6 +297,10 @@ pub struct AiSettings {
     pub enabled: bool,
     pub provider: String,
     pub model: String,
+    /// Optional OpenAI-compatible base URL (for example `https://host/v1`).
+    /// Empty means the official OpenAI endpoint.
+    #[serde(default)]
+    pub base_url: String,
     pub ollama_endpoint: String,
     pub include_large_file_names: bool,
     pub save_history: bool,
@@ -308,6 +312,7 @@ impl Default for AiSettings {
             enabled: false,
             provider: "openai".into(),
             model: "gpt-4o-mini".into(),
+            base_url: String::new(),
             ollama_endpoint: "http://127.0.0.1:11434".into(),
             include_large_file_names: false,
             save_history: true,
@@ -360,6 +365,14 @@ impl Settings {
             self.ai.model = default_model_for(&provider).to_string();
         }
         self.ai.provider = provider;
+        // OpenAI-compatible base URL: empty (official OpenAI), https, or a local address.
+        let base = self.ai.base_url.trim().trim_end_matches('/').to_string();
+        let base_ok = base.is_empty()
+            || base.starts_with("https://")
+            || base.starts_with("http://127.0.0.1")
+            || base.starts_with("http://localhost")
+            || base.starts_with("http://[::1]");
+        self.ai.base_url = if base_ok && base.len() <= 300 { base } else { String::new() };
         let endpoint = self.ai.ollama_endpoint.trim().trim_end_matches('/').to_string();
         self.ai.ollama_endpoint = if endpoint.starts_with("http://127.0.0.1")
             || endpoint.starts_with("http://localhost")

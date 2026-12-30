@@ -186,9 +186,11 @@ pub fn build_treemap(
     let mut display: HashMap<String, String> = HashMap::new();
 
     // Register each directory and every ancestor up to the scan root.
+    // A path counts only when it is the root itself or below it on a folder boundary.
+    let root_prefix = format!("{}/", root_norm);
     for (path, size, files) in dirs {
         let norm = util::norm_case(path);
-        if !norm.starts_with(&root_norm) {
+        if norm != root_norm && !norm.starts_with(&root_prefix) {
             continue;
         }
         let mut current = norm.clone();
@@ -250,6 +252,12 @@ pub fn build_treemap(
                     }
                 }
                 children.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
+                // A folder with exactly one child folder would show as one solid block.
+                // Skip that level and show the grandchildren instead.
+                if children.len() == 1 && !children[0].children.is_empty() {
+                    children = std::mem::take(&mut children[0].children);
+                    children.sort_by(|a, b| b.size_bytes.cmp(&a.size_bytes));
+                }
             }
         }
         TreemapNode {
@@ -326,5 +334,26 @@ pub fn dashboard_stats(db: &Database, scan: &ScanRecord, settings: &Settings) ->
 #[allow(dead_code)]
 pub fn hash_full(path: &Path) -> Option<String> {
     hash_file(path, false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn treemap_collapses_single_child_and_keeps_root_boundary() {
+        let dirs = vec![
+            ("C:/data".to_string(), 100u64, 4u64),
+            ("C:/data/only".to_string(), 100, 4),
+            ("C:/data/only/alpha".to_string(), 60, 2),
+            ("C:/data/only/beta".to_string(), 40, 2),
+            ("C:/data2".to_string(), 50, 1),
+            ("C:/data2/other".to_string(), 50, 1),
+        ];
+        let tree = build_treemap("C:/data", &dirs, 4, 1);
+        assert_eq!(tree.size_bytes, 100);
+        let names: Vec<&str> = tree.children.iter().map(|c| c.name.as_str()).collect();
+        assert_eq!(names, vec!["alpha", "beta"]);
+    }
 }
 

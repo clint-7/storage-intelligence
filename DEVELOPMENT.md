@@ -45,7 +45,7 @@ cd src-tauri && cargo check         # backend type-check
 - `analyzer/mod.rs` groups same-size files, hashes the first 64 KiB with Rayon in parallel, then hashes full files with SHA-256. It also builds the treemap and dashboard totals.
 - `database.rs` wraps the pure-Rust SQLite-compatible engine Turso. One connection is guarded by a Tokio mutex and all calls run on one shared runtime.
 - `cleanup/mod.rs` has one `evaluate` function used by both preview and execution. Execution re-checks each path right before calling `trash::delete`.
-- `ai/mod.rs` builds the redacted JSON payload, stores API keys with `keyring` (Windows Credential Manager), and calls OpenAI, Gemini or Ollama with `reqwest`.
+- `ai/mod.rs` builds the redacted JSON payload, stores API keys with `keyring` (Windows Credential Manager), and calls OpenAI, an OpenAI-compatible endpoint, Gemini or Ollama with `reqwest`.
 - `windows/mod.rs` lists drives with `sysinfo`, reads the last-access registry value with `winreg`, and opens Explorer for "show in folder".
 
 ## Frontend

@@ -123,7 +123,7 @@ export default function TreemapPage({
             <Home size={13} /> {root?.name ?? "Root"}
           </button>
           {trail.map((node, idx) => (
-            <span key={node.path} className="flex items-center gap-1.5">
+            <span key={`${idx}-${node.path}`} className="flex items-center gap-1.5">
               <span className="text-slate-600">/</span>
               <button
                 className="btn-ghost px-2 py-1"
@@ -149,7 +149,8 @@ export default function TreemapPage({
               if (node.children.length === 0) return;
               // If the clicked node is the current root itself, do nothing.
               if (node.path === current.path) return;
-              const base = trail.length > 0 ? trail : root ? [root] : [];
+              // The root is shown by the Home button, so it never enters the trail.
+              const base = trail.length > 0 ? trail : [];
               setTrail([...base, node]);
             }}
           />

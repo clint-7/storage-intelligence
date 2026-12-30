@@ -27,6 +27,7 @@ const DEFAULT_SETTINGS: Settings = {
     enabled: false,
     provider: "openai",
     model: "gpt-4o-mini",
+    baseUrl: "",
     ollamaEndpoint: "http://127.0.0.1:11434",
     includeLargeFileNames: false,
     saveHistory: true,

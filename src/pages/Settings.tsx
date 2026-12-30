@@ -223,7 +223,7 @@ export default function Settings({
                 value={form.ai.provider}
                 onChange={(e) => {
                   const provider = e.target.value;
-                  updateAi({ provider, model: DEFAULT_MODELS[provider] ?? "" });
+                  updateAi({ provider, model: DEFAULT_MODELS[provider] ?? "", baseUrl: "" });
                   setTestResult(null);
                 }}
               >
@@ -242,6 +242,21 @@ export default function Settings({
               />
             </div>
           </div>
+          {form.ai.provider === "openai" && (
+            <div>
+              <label className="label mb-1.5 block">API base URL (optional)</label>
+              <input
+                className="input font-mono text-xs"
+                value={form.ai.baseUrl}
+                onChange={(e) => updateAi({ baseUrl: e.target.value })}
+                placeholder="https://api.openai.com/v1"
+              />
+              <div className="muted mt-1 text-xs">
+                Leave empty for OpenAI. For another OpenAI-compatible service, enter its base URL (for example
+                https://host/v1) and the model name it uses. Only https addresses and local addresses are accepted.
+              </div>
+            </div>
+          )}
           {isLocal && (
             <div>
               <label className="label mb-1.5 block">Ollama address (local only)</label>

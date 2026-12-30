@@ -266,9 +266,26 @@ fn client() -> Result<reqwest::Client, String> {
         .map_err(|e| format!("Could not create the network client: {}", e))
 }
 
-async fn call_openai(model: &str, key: &str, user: &str, max_tokens: u32) -> Result<String, String> {
+/// Chat completions URL for the OpenAI provider. An empty `base_url` uses OpenAI;
+/// any other value is treated as an OpenAI-compatible endpoint (for example
+/// `https://host/v1` or `https://host/v1/chat/completions`).
+fn openai_chat_url(base_url: &str) -> String {
+    let base = base_url.trim().trim_end_matches('/');
+    if base.is_empty() {
+        return "https://api.openai.com/v1/chat/completions".to_string();
+    }
+    if base.ends_with("/chat/completions") {
+        base.to_string()
+    } else {
+        format!("{}/chat/completions", base)
+    }
+}
+
+async fn call_openai(base_url: &str, model: &str, key: &str, user: &str, max_tokens: u32) -> Result<String, String> {
+    let url = openai_chat_url(base_url);
+    let label = if base_url.trim().is_empty() { "OpenAI" } else { "The AI service" };
     let resp = client()?
-        .post("https://api.openai.com/v1/chat/completions")
+        .post(&url)
         .bearer_auth(key)
         .json(&json!({
             "model": model,
@@ -281,22 +298,22 @@ async fn call_openai(model: &str, key: &str, user: &str, max_tokens: u32) -> Res
         }))
         .send()
         .await
-        .map_err(|e| format!("OpenAI request failed: {}", e))?;
+        .map_err(|e| format!("{} request failed: {}", label, e))?;
     let status = resp.status();
-    let body: Value = resp.json().await.map_err(|e| format!("OpenAI returned an invalid response: {}", e))?;
+    let body: Value = resp.json().await.map_err(|e| format!("{} returned an invalid response: {}", label, e))?;
     if !status.is_success() {
         let msg = body
             .get("error")
             .and_then(|e| e.get("message"))
             .and_then(|m| m.as_str())
             .unwrap_or("unknown error");
-        return Err(format!("OpenAI error ({}): {}", status.as_u16(), msg));
+        return Err(format!("{} error ({}): {}", label, status.as_u16(), msg));
     }
     body.pointer("/choices/0/message/content")
         .and_then(|c| c.as_str())
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
-        .ok_or_else(|| "OpenAI returned an empty answer.".into())
+        .ok_or_else(|| format!("{} returned an empty answer.", label))
 }
 
 async fn call_gemini(model: &str, key: &str, user: &str, max_tokens: u32) -> Result<String, String> {
@@ -401,7 +418,7 @@ pub async fn analyze(
     match provider.as_str() {
         "openai" => {
             let k = key.ok_or_else(|| "No OpenAI API key is saved. Add one in Settings.".to_string())?;
-            call_openai(&model, k, &user, 900).await
+            call_openai(&settings.base_url, &model, k, &user, 900).await
         }
         "gemini" => {
             let k = key.ok_or_else(|| "No Gemini API key is saved. Add one in Settings.".to_string())?;
@@ -424,13 +441,20 @@ pub async fn test_connection(settings: &AiSettings, key: Option<&str>) -> Connec
             }
         }
     };
+    let model = if settings.model.trim().is_empty() {
+        default_model_for(&provider).to_string()
+    } else {
+        settings.model.trim().to_string()
+    };
     let result: Result<String, String> = match provider.as_str() {
         "openai" => match key {
-            Some(k) => call_openai(&settings.model, k, "Reply with the single word: ok", 5).await,
+            Some(k) => {
+                call_openai(&settings.base_url, &model, k, "Reply with the single word: ok", 5).await
+            }
             None => Err("No OpenAI API key is saved.".into()),
         },
         "gemini" => match key {
-            Some(k) => call_gemini(&settings.model, k, "Reply with the single word: ok", 5).await,
+            Some(k) => call_gemini(&model, k, "Reply with the single word: ok", 5).await,
             None => Err("No Gemini API key is saved.".into()),
         },
         _ => {
@@ -463,6 +487,19 @@ pub async fn test_connection(settings: &AiSettings, key: Option<&str>) -> Connec
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn openai_url_uses_base_url_when_set() {
+        assert_eq!(openai_chat_url(""), "https://api.openai.com/v1/chat/completions");
+        assert_eq!(
+            openai_chat_url("https://hub.example.com/v1/"),
+            "https://hub.example.com/v1/chat/completions"
+        );
+        assert_eq!(
+            openai_chat_url("https://hub.example.com/v1/chat/completions"),
+            "https://hub.example.com/v1/chat/completions"
+        );
+    }
 
     #[test]
     fn provider_validation() {

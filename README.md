@@ -14,7 +14,7 @@ Built with Tauri 2, Rust, React, TypeScript, Tailwind CSS, Recharts and Lucide. 
 - **Find what uses space** — large files, files not used for a long time, duplicates (checked by content, not by name) and temp or cache files in known folders.
 - **See where space goes** — a Storage Map treemap of folder sizes and a Dashboard with totals and drive usage.
 - **Clean up with a safety net** — you select files, review the list and confirm. Allowed files go to the Windows Recycle Bin. System folders, folders and links are always blocked.
-- **Optional AI advice** — you review a summary with personal details removed before anything goes to OpenAI, Gemini or a local Ollama model. The AI never deletes files.
+- **Optional AI advice** — you review a summary with personal details removed before anything goes to OpenAI, an OpenAI-compatible service, Gemini or a local Ollama model. The AI never deletes files.
 - **Local and offline** — scan data stays in a local database on your PC. No account, no admin rights.
 
 ## Install on Windows
@@ -48,8 +48,8 @@ All releases: [releases](https://github.com/clint-7/storage-intelligence/release
 - **Storage Map** — an interactive treemap of folder sizes.
 - **Reviewed cleanup** — every selected path is validated in the Rust backend. Allowed files go to the **Windows Recycle Bin**. Nothing is deleted permanently and nothing runs automatically.
 - **Cleanup History** — a local record of every cleanup action and its results.
-- **Optional AI Advisor** — OpenAI, Google Gemini or a local Ollama model. The app builds a redacted metadata summary, you review it, and you confirm before anything is sent. AI never receives file contents or full paths by default, and it never deletes files.
-- **Settings** — thresholds, theme, AI provider and model. API keys live in Windows Credential Manager.
+- **Optional AI Advisor** — OpenAI, any OpenAI-compatible service (set its base URL and model in Settings), Google Gemini or a local Ollama model. The app builds a redacted metadata summary, you review it, and you confirm before anything is sent. AI never receives file contents or full paths by default, and it never deletes files.
+- **Settings** — thresholds, theme, AI provider, model and optional OpenAI-compatible base URL. API keys live in Windows Credential Manager.
 
 No account is needed. Scanning, analysis and cleanup work fully offline.
 

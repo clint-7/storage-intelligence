@@ -222,6 +222,7 @@ export interface AiSettings {
   enabled: boolean;
   provider: string;
   model: string;
+  baseUrl: string;
   ollamaEndpoint: string;
   includeLargeFileNames: boolean;
   saveHistory: boolean;
