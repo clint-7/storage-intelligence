@@ -4,6 +4,19 @@ A local-first Windows desktop app that shows what uses space on your PC and help
 
 Built with Tauri 2, Rust, React, TypeScript, Tailwind CSS, Recharts and Lucide. The interface is dark by default.
 
+![Storage Intelligence — Temp & Cache page after a scan of drive C:](docs/screenshots/app-temp-cache.png)
+
+*The Temp & Cache page after a real 750,000-file scan of drive C:.*
+
+## Feature overview
+
+- **Scan any drive or folder** — one pass records the size, type and dates of every file, with live progress. You can stop a scan at any time.
+- **Find what uses space** — large files, files not used for a long time, duplicates (checked by content, not by name) and temp or cache files in known folders.
+- **See where space goes** — a Storage Map treemap of folder sizes and a Dashboard with totals and drive usage.
+- **Clean up with a safety net** — you select files, review the list and confirm. Allowed files go to the Windows Recycle Bin. System folders, folders and links are always blocked.
+- **Optional AI advice** — you review a summary with personal details removed before anything goes to OpenAI, Gemini or a local Ollama model. The AI never deletes files.
+- **Local and offline** — scan data stays in a local database on your PC. No account, no admin rights.
+
 ## Install on Windows
 
 **Latest release:** [github.com/clint-7/storage-intelligence/releases/latest](https://github.com/clint-7/storage-intelligence/releases/latest)
