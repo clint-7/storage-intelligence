@@ -1,7 +1,7 @@
 {
   "name": "storage-intelligence",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Storage Intelligence — understand every byte on your Windows PC and clean up safely.",
   "type": "module",
   "scripts": {

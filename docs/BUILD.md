@@ -34,8 +34,8 @@ npm run tauri build
 Outputs:
 
 - `src-tauri/target/release/storage-intelligence.exe`
-- `src-tauri/target/release/bundle/nsis/Storage Intelligence_1.0.1_x64-setup.exe`
-- `src-tauri/target/release/bundle/msi/Storage Intelligence_1.0.1_x64_en-US.msi`
+- `src-tauri/target/release/bundle/nsis/Storage Intelligence_1.0.2_x64-setup.exe`
+- `src-tauri/target/release/bundle/msi/Storage Intelligence_1.0.2_x64_en-US.msi`
 
 Notes:
 
